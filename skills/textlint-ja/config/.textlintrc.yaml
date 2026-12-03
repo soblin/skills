@@ -16,10 +16,16 @@ rules:
     before: false
     after: false
   ja-space-around-strong: false
-  # enforce Japanese punctuation: "，" and "．" instead of "、" and "。".
+  # enforce Japanese punctuation: "，" and "．" instead of "、" and "。",
+  # and hiragana for the function words that the ja-hiragana-* rules below miss.
   prh:
     rulePaths:
       - .textlint.prh-ja-punctuation.yaml
+      - .textlint.prh-ja-hiragana.yaml
+  # write formal nouns, auxiliary verbs and adverbs in hiragana (事 => こと, 下さい => ください, 予め => あらかじめ).
+  ja-hiragana-keishikimeishi: true
+  ja-hiragana-hojodoushi: true
+  ja-hiragana-fukushi: true
 
   preset-ja-technical-writing:
     no-mix-dearu-desumasu:
