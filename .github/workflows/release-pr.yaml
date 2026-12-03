@@ -15,7 +15,7 @@ on:
           - minor
           - major
         required: true
-  pull_request_target:
+  pull_request:
     types:
       - closed
 

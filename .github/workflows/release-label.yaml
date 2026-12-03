@@ -3,7 +3,7 @@
 name: release-label
 
 on:
-  pull_request_target:
+  pull_request:
     types:
       - opened
       - reopened
