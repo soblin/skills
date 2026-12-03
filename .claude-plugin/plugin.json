@@ -1,7 +1,7 @@
 {
   "name": "soblin-skills",
   "description": "Personal collection of Agent Skills maintained by soblin",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "repository": "https://github.com/soblin/skills",
   "keywords": ["skills", "agent-harness"]
 }
