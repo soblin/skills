@@ -8,6 +8,7 @@ The repository is a plugin marketplace for Claude Code and Codex, and it ships o
 | [`github-markdown-math`](skills/github-markdown-math/) | Write LaTeX/KaTeX math in Markdown that renders on GitHub         |
 | [`init-pre-commit`](skills/init-pre-commit/)           | Add a pre-commit setup with hooks for the repository's file types |
 | [`ja-technical-writing`](skills/ja-technical-writing/) | Writing rules for Japanese technical documents                    |
+| [`natural-japanese`](skills/natural-japanese/)         | Word choice and kanji/hiragana usage for natural Japanese         |
 | [`textlint-en`](skills/textlint-en/)                   | Proofread English prose in Markdown with textlint                 |
 | [`textlint-ja`](skills/textlint-ja/)                   | Proofread Japanese prose in Markdown with textlint                |
 
