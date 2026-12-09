@@ -1,6 +1,6 @@
 ---
 name: textlint-ja
-description: Use this skill to proofread Japanese prose in Markdown files with textlint (spacing between half-width and full-width characters, spacing around code and emphasis, Japanese punctuation, and ja-technical-writing style checks), for example before committing or opening a PR. Also use it to set up textlint in a project when the user asks. A default config is bundled in this skill's `config/` directory, so it works in projects without their own textlint setup.
+description: Use this skill to proofread Japanese prose in Markdown files with textlint (spacing between half-width and full-width characters, spacing around code and emphasis, Japanese punctuation, hiragana for formal nouns, auxiliary verbs, adverbs and conjunctions, and ja-technical-writing style checks), for example before committing or opening a PR. Also use it to set up textlint in a project when the user asks. A default config is bundled in this skill's `config/` directory, so it works in projects without their own textlint setup.
 ---
 
 # textlint-ja
@@ -26,6 +26,9 @@ This skill covers two use cases:
    npx -y \
      -p textlint \
      -p textlint-filter-rule-comments \
+     -p textlint-rule-ja-hiragana-fukushi \
+     -p textlint-rule-ja-hiragana-hojodoushi \
+     -p textlint-rule-ja-hiragana-keishikimeishi \
      -p textlint-rule-ja-no-space-around-parentheses \
      -p textlint-rule-ja-no-space-between-full-width \
      -p textlint-rule-ja-space-around-code \
@@ -65,6 +68,9 @@ Only when the user asks for it:
    npm install --save-dev \
      textlint \
      textlint-filter-rule-comments \
+     textlint-rule-ja-hiragana-fukushi \
+     textlint-rule-ja-hiragana-hojodoushi \
+     textlint-rule-ja-hiragana-keishikimeishi \
      textlint-rule-ja-no-space-around-parentheses \
      textlint-rule-ja-no-space-between-full-width \
      textlint-rule-ja-space-around-code \
@@ -77,7 +83,7 @@ Only when the user asks for it:
 
    Use the project's package manager (`pnpm`, `yarn`, and so on) when it does not use `npm`.
 
-2. Copy `config/.textlintrc.yaml` and `config/.textlint.prh-ja-punctuation.yaml` to the project root. If the project already has a textlint config, copy the prh file and merge the `filters` and `rules` entries of the bundled config into the existing config instead, and keep the project's setting where the two conflict.
+2. Copy `config/.textlintrc.yaml`, `config/.textlint.prh-ja-punctuation.yaml` and `config/.textlint.prh-ja-hiragana.yaml` to the project root. If the project already has a textlint config, copy the prh files and merge the `filters` and `rules` entries of the bundled config into the existing config instead, and keep the project's setting where the two conflict.
 3. Add the scripts to `package.json` (for example, for Markdown files):
 
    ```json

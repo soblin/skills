@@ -16,10 +16,13 @@ rules:
     before: false
     after: false
   ja-space-around-strong: false
-  # enforce Japanese punctuation: "，" and "．" instead of "、" and "。".
   prh:
     rulePaths:
       - .textlint.prh-ja-punctuation.yaml
+      - .textlint.prh-ja-hiragana.yaml
+  ja-hiragana-keishikimeishi: true
+  ja-hiragana-hojodoushi: true
+  ja-hiragana-fukushi: true
 
   preset-ja-technical-writing:
     no-mix-dearu-desumasu:

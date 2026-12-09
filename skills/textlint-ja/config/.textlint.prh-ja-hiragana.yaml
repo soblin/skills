@@ -1,0 +1,100 @@
+version: 1
+
+# Hiragana for words that ja-hiragana-keishikimeishi, ja-hiragana-hojodoushi and ja-hiragana-fukushi miss.
+# Each pattern matches only the form whose reading is fixed, so that a content word in kanji stays as is.
+rules:
+  # 助動詞「ようだ」: 「同様に」「仕様に」のように漢字に続く「様」は対象外
+  - expected: よう
+    pattern: /(?<=[ぁ-ゖ])(?<!お疲れ)様(?=[にながでだ])/
+    prh: 助動詞「ようだ」はひらがなで書く
+    specs:
+      - from: 次の様に書く
+        to: 次のように書く
+      - from: 同様に書く
+        to: 同様に書く
+      - from: 仕様に従う
+        to: 仕様に従う
+  # 助詞
+  - expected: まで
+    pattern: 迄
+    prh: 助詞「まで」はひらがなで書く
+  # 形式名詞
+  - expected: ということ
+    pattern: という事
+    prh: 形式名詞「こと」はひらがなで書く
+  - expected: ため
+    pattern: /(?<=の)為(?=[にのだ])/
+    prh: 形式名詞「ため」はひらがなで書く
+    specs:
+      - from: その為に
+        to: そのために
+      - from: 行為に
+        to: 行為に
+  - expected: ほし
+    pattern: /(?<=て)欲し/
+    prh: 補助形容詞「ほしい」はひらがなで書く
+  - expected: もら
+    pattern: /(?<=て)貰/
+    prh: 補助動詞「もらう」はひらがなで書く
+  - expected: でき
+    pattern: /出来(?=[るなたてずまれよ])/
+    prh: 可能の「できる」はひらがなで書く
+    specs:
+      - from: 実行出来る
+        to: 実行できる
+      - from: 出来高
+        to: 出来高
+  - expected: あ
+    pattern: /有(?=[るりっれ])/
+    prh: 動詞「ある」はひらがなで書く
+    specs:
+      - from: 問題が有る
+        to: 問題がある
+      - from: 有料
+        to: 有料
+  - expected: な
+    pattern: /無(?=[いくかけさ])/
+    prh: 形容詞「ない」はひらがなで書く
+    specs:
+      - from: 設定が無い
+        to: 設定がない
+      - from: 無効にする
+        to: 無効にする
+  - expected: い
+    pattern: /(?<![一-龥々])要(?=[らりるれろっ])/
+    prh: 必要の意味の「いる」はひらがなで書く
+    specs:
+      - from: 時間が要る
+        to: 時間がいる
+      - from: 設定は要らない
+        to: 設定はいらない
+      - from: 重要らしい
+        to: 重要らしい
+      - from: 必要ろう
+        to: 必要ろう
+  # 副詞
+  - expected: ほとんど
+    pattern: 殆ど
+    prh: 副詞「ほとんど」はひらがなで書く
+  # 接続詞
+  - expected: および
+    pattern: 及び
+    prh: 接続詞「および」はひらがなで書く
+  - expected: または
+    pattern: 又は
+    prh: 接続詞「または」はひらがなで書く
+  - expected: もしくは
+    pattern: 若しくは
+    prh: 接続詞「もしくは」はひらがなで書く
+  - expected: ならびに
+    pattern: 並びに
+    prh: 接続詞「ならびに」はひらがなで書く
+  - expected: ただし
+    pattern: 但し
+    prh: 接続詞「ただし」はひらがなで書く
+  - expected: すなわち
+    pattern: 即ち
+    prh: 接続詞「すなわち」はひらがなで書く
+  - expected: なお
+    pattern: /尚(?=[，、])/
+    prh: 接続詞「なお」はひらがなで書く
