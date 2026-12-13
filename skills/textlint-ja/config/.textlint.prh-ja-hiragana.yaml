@@ -90,18 +90,12 @@ rules:
     pattern: 殆ど
     prh: 副詞「ほとんど」はひらがなで書く
   # 接続詞
-  - expected: および
-    pattern: 及び
-    prh: 接続詞「および」はひらがなで書く
   - expected: または
     pattern: 又は
     prh: 接続詞「または」はひらがなで書く
   - expected: もしくは
     pattern: 若しくは
     prh: 接続詞「もしくは」はひらがなで書く
-  - expected: ならびに
-    pattern: 並びに
-    prh: 接続詞「ならびに」はひらがなで書く
   - expected: ただし
     pattern: 但し
     prh: 接続詞「ただし」はひらがなで書く
@@ -111,3 +105,15 @@ rules:
   - expected: なお
     pattern: /尚(?=[，、])/
     prh: 接続詞「なお」はひらがなで書く
+  # 並列の接続詞「及び」「並びに」は漢字で書く
+  - expected: 及び
+    pattern: /および(?![しすせさ])/
+    prh: 接続詞「及び」は漢字で書く
+    specs:
+      - from: 設定および手順
+        to: 設定及び手順
+      - from: およびします
+        to: およびします
+  - expected: 並びに
+    pattern: ならびに
+    prh: 接続詞「並びに」は漢字で書く
