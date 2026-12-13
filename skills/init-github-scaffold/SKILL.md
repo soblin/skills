@@ -62,11 +62,3 @@ If the repository has a `.pre-commit-config.yaml`, append the `pre-commit` entry
 #### workflows/semantic-pull-request.yaml
 
 The `types` input lists the allowed Conventional Commits types. Keep the default list unless the repository already uses other types, such as `build` or `revert`, in its commit history.
-
-### 4. Report to the user
-
-List the files that were added or changed, and tell the user the manual steps that the files need:
-
-- `workflows/pre-commit.yaml`: install the [pre-commit.ci lite](https://github.com/apps/pre-commit-ci-lite) GitHub App on the repository, or the autofix step fails
-- `workflows/dco.yaml`: every commit must be made with `git commit --signoff`
-- To block merging on these checks, add them as required status checks in the branch protection rules
