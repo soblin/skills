@@ -40,7 +40,7 @@ codex plugin add soblin-skills@soblin-skills
 
 ## Release
 
-The workflows bump `"version"` in `.claude-plugin/plugin.json` and `.codex-plugin/plugin.json`, tag it, and draft the release.
+The workflows bump `"version"` in `.claude-plugin/plugin.json` and `.codex-plugin/plugin.json`, tag it, and publish the release.
 Do not edit the version by hand.
 
 ### Automatic flow
@@ -48,8 +48,7 @@ Do not edit the version by hand.
 1. `release-label` labels a PR `release:minor` when it adds `skills/<name>/SKILL.md`, and `release:patch` when it changes other files under `skills/`.
    Set `release:major` by hand when needed; the workflow keeps it.
 2. When a PR with a `release:*` label is merged, `release-pr` opens a `chore(release): vX.Y.Z` PR that bumps both manifests, and sets it to auto-merge.
-3. When the bump reaches `main`, `release` creates the `vX.Y.Z` tag and a draft release with generated notes.
-4. Review the draft release and publish it.
+3. When the bump reaches `main`, `release` creates the `vX.Y.Z` tag and publishes a release with generated notes.
 
 ### Manual bump
 
