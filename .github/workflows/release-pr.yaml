@@ -102,5 +102,5 @@ jobs:
           fi
           url=$(gh pr create --base "${{ github.event.repository.default_branch }}" --head "$branch" \
             --title "chore(release): v$VERSION" --label release \
-            --body "Bump the plugin version to \`$VERSION\`. $source When this PR is merged, the release workflow tags \`v$VERSION\` and creates a draft release.")
+            --body "Bump the plugin version to \`$VERSION\`. $source When this PR is merged, the release workflow tags \`v$VERSION\` and publishes a release.")
           gh pr merge "$url" --auto --squash
