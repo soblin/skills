@@ -1,0 +1,15 @@
+# Only the hiragana rules of .textlintrc.yaml, for a project whose own textlint config lacks them
+# or whose punctuation differs from .textlint.prh-ja-punctuation.yaml.
+plugins: {}
+
+filters:
+  comments: true
+
+rules:
+  prh:
+    rulePaths:
+      - .textlint.prh-ja-hiragana.yaml
+  ja-hiragana-keishikimeishi: true
+  ja-hiragana-hojodoushi: true
+  ja-hiragana-fukushi:
+    rulePath: .textlint.ja-hiragana-fukushi.yml

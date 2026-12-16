@@ -16,9 +16,15 @@ const yaml = requireYaml();
 const load = (lang) => {
   const dir = path.join(__dirname, "skills", `textlint-${lang}`, "config");
   const config = yaml.load(fs.readFileSync(path.join(dir, ".textlintrc.yaml"), "utf8"));
-  // prh resolves rulePaths relative to this file, so make them absolute.
+  // prh and ja-hiragana-fukushi resolve their paths relative to this file, so make them absolute.
   if (config.rules.prh) {
     config.rules.prh.rulePaths = config.rules.prh.rulePaths.map((p) => path.join(dir, p));
+  }
+  if (config.rules["ja-hiragana-fukushi"]?.rulePath) {
+    config.rules["ja-hiragana-fukushi"].rulePath = path.join(
+      dir,
+      config.rules["ja-hiragana-fukushi"].rulePath,
+    );
   }
   return config;
 };

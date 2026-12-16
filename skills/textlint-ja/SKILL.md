@@ -20,6 +20,8 @@ This skill covers two use cases:
    npx textlint <files>
    ```
 
+   If that config does not enable `ja-hiragana-keishikimeishi`, `ja-hiragana-hojodoushi` and `ja-hiragana-fukushi`, it reports no hiragana problems at all. Tell the user, and also run the command of step 2 with `--config "${CLAUDE_SKILL_DIR}/config/.textlintrc.hiragana.yaml"`. That config holds only the hiragana rules, so it does not override the project's other conventions such as punctuation.
+
 2. Otherwise, use the config bundled with this skill, `${CLAUDE_SKILL_DIR}/config/.textlintrc.yaml`. Pass every rule package to `npx`, because a plain `npx textlint` cannot resolve rules that the project does not install:
 
    ```sh
@@ -40,6 +42,8 @@ This skill covers two use cases:
      textlint --config "${CLAUDE_SKILL_DIR}/config/.textlintrc.yaml" <files>
    ```
 
+The bundled `.textlintrc.yaml` rewrites `、` and `。` to `，` and `．`. Before you run it with `--fix`, check the punctuation of the target files. If they use `、` and `。`, run `.textlintrc.hiragana.yaml` instead, so that `--fix` does not rewrite every sentence, and tell the user that the spacing and style rules did not run.
+
 `${CLAUDE_SKILL_DIR}` is the directory that contains this `SKILL.md`. If your agent does not expand the variable, resolve `config/` relative to this file instead.
 
 `npx` caches the packages under `~/.npm/_npx`, so only the first run downloads them.
@@ -49,7 +53,10 @@ Do not copy the bundled config into the target project unless the user asks for 
 ### Workflow
 
 1. Run with `--fix` to apply the automatic fixes.
-2. Review the changes with `git diff`. Automatic fixes can be wrong (for example, `no-mix-dearu-desumasu` rewriting the style of a quotation), so revert those by hand.
+2. Review the changes with `git diff`. Automatic fixes can be wrong, so revert those by hand. Known cases:
+   - `no-mix-dearu-desumasu` rewrites the style of a quotation.
+   - `ja-hiragana-keishikimeishi` rewrites the position noun `上` after a counter: `1つ上で定義する` becomes `1つうえで定義する`. The rule has no option to exclude it, so revert it, or rewrite the sentence (`直前で定義する`).
+   - A fix that changes the length of a word (`事` to `こと`) breaks the column alignment of a Markdown table. textlint does not format tables, so realign the changed rows.
 3. Run the command once more without `--fix` and fix the remaining problems.
 
 ## Handle the results
@@ -83,7 +90,7 @@ Only when the user asks for it:
 
    Use the project's package manager (`pnpm`, `yarn`, and so on) when it does not use `npm`.
 
-2. Copy `config/.textlintrc.yaml`, `config/.textlint.prh-ja-punctuation.yaml` and `config/.textlint.prh-ja-hiragana.yaml` to the project root. If the project already has a textlint config, copy the prh files and merge the `filters` and `rules` entries of the bundled config into the existing config instead, and keep the project's setting where the two conflict.
+2. Copy `config/.textlintrc.yaml`, `config/.textlint.prh-ja-punctuation.yaml`, `config/.textlint.prh-ja-hiragana.yaml` and `config/.textlint.ja-hiragana-fukushi.yml` to the project root. The last one is the dictionary of `ja-hiragana-fukushi` without its wrong entry `正しく` to `まさしく`. If the project uses `、` and `。`, leave out `.textlint.prh-ja-punctuation.yaml` and its entry in `rulePaths`. If the project already has a textlint config, copy the dictionary files and merge the `filters` and `rules` entries of the bundled config into the existing config instead, and keep the project's setting where the two conflict.
 3. Add the scripts to `package.json` (for example, for Markdown files):
 
    ```json
@@ -94,3 +101,5 @@ Only when the user asks for it:
      }
    }
    ```
+
+4. If the project runs `textlint --fix` in a Git hook (lint-staged, pre-commit, and so on), the wrong fixes listed in [Workflow](#workflow) step 2 are committed without review. Tell the user, and suggest running textlint without `--fix` in the hook.

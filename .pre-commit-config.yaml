@@ -1,5 +1,6 @@
-# keep the textlint skill fixtures verbatim; fixers and linters would rewrite them.
-exclude: ^tests/textlint-[^/]+/
+# keep the textlint skill fixtures and the dictionary copied from textlint-rule-ja-hiragana-fukushi verbatim;
+# fixers and linters would rewrite them.
+exclude: ^(tests/textlint-[^/]+/|skills/textlint-ja/config/\.textlint\.ja-hiragana-fukushi\.yml$)
 
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
