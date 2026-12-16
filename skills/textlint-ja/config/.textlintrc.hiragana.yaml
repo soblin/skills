@@ -4,6 +4,11 @@ plugins: {}
 
 filters:
   comments: true
+  # keep 上 in kanji. ja-hiragana-keishikimeishi has no option to exclude 上 => うえ,
+  # so ignore errors on 上 after kana (確認した上で, 1つ上で).
+  allowlist:
+    allow:
+      - /(?<=[ぁ-ゖ])上/
 
 rules:
   prh:

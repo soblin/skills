@@ -27,6 +27,7 @@ This skill covers two use cases:
    ```sh
    npx -y \
      -p textlint \
+     -p textlint-filter-rule-allowlist \
      -p textlint-filter-rule-comments \
      -p textlint-rule-ja-hiragana-fukushi \
      -p textlint-rule-ja-hiragana-hojodoushi \
@@ -55,7 +56,6 @@ Do not copy the bundled config into the target project unless the user asks for 
 1. Run with `--fix` to apply the automatic fixes.
 2. Review the changes with `git diff`. Automatic fixes can be wrong, so revert those by hand. Known cases:
    - `no-mix-dearu-desumasu` rewrites the style of a quotation.
-   - `ja-hiragana-keishikimeishi` rewrites the position noun `上` after a counter: `1つ上で定義する` becomes `1つうえで定義する`. The rule has no option to exclude it, so revert it, or rewrite the sentence (`直前で定義する`).
    - A fix that changes the length of a word (`事` to `こと`) breaks the column alignment of a Markdown table. textlint does not format tables, so realign the changed rows.
 3. Run the command once more without `--fix` and fix the remaining problems.
 
@@ -74,6 +74,7 @@ Only when the user asks for it:
    ```sh
    npm install --save-dev \
      textlint \
+     textlint-filter-rule-allowlist \
      textlint-filter-rule-comments \
      textlint-rule-ja-hiragana-fukushi \
      textlint-rule-ja-hiragana-hojodoushi \
@@ -90,7 +91,7 @@ Only when the user asks for it:
 
    Use the project's package manager (`pnpm`, `yarn`, and so on) when it does not use `npm`.
 
-2. Copy `config/.textlintrc.yaml`, `config/.textlint.prh-ja-punctuation.yaml`, `config/.textlint.prh-ja-hiragana.yaml` and `config/.textlint.ja-hiragana-fukushi.yml` to the project root. The last one is the dictionary of `ja-hiragana-fukushi` without its wrong entry `正しく` to `まさしく`. If the project uses `、` and `。`, leave out `.textlint.prh-ja-punctuation.yaml` and its entry in `rulePaths`. If the project already has a textlint config, copy the dictionary files and merge the `filters` and `rules` entries of the bundled config into the existing config instead, and keep the project's setting where the two conflict.
+2. Copy `config/.textlintrc.yaml`, `config/.textlint.prh-ja-punctuation.yaml`, `config/.textlint.prh-ja-hiragana.yaml` and `config/.textlint.ja-hiragana-fukushi.yml` to the project root. The last one is the dictionary of `ja-hiragana-fukushi` without the entries `正しく` to `まさしく` and `最も` to `もっとも`. The bundled config also keeps `上` in kanji with the `allowlist` filter, because `ja-hiragana-keishikimeishi` has no option to exclude it. If the project uses `、` and `。`, leave out `.textlint.prh-ja-punctuation.yaml` and its entry in `rulePaths`. If the project already has a textlint config, copy the dictionary files and merge the `filters` and `rules` entries of the bundled config into the existing config instead, and keep the project's setting where the two conflict.
 3. Add the scripts to `package.json` (for example, for Markdown files):
 
    ```json
