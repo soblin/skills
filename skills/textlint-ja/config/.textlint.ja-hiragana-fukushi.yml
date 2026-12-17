@@ -1,6 +1,6 @@
-# The dictionary of textlint-rule-ja-hiragana-fukushi 1.3.0 (MIT © Hiroshi Takase), without two entries:
+# The dictionary of textlint-rule-ja-hiragana-fukushi 1.3.0 (MIT © Hiroshi Takase), without these entries:
 # - 正しく => まさしく: kuromoji parses the adjective 正しく (正しく動く) as the adverb まさしく, so that entry rewrites correct text.
-# - 最も => もっとも: write 最も in kanji.
+# - adverbs to write in kanji: 最も, 薄々, 改めて, 未だに, 概ね, 自ずから, 自ずと, 更に, 所詮, 精一杯, 僅かに.
 #
 # MIT License
 #
@@ -92,21 +92,6 @@ dict:
         surface_form: "一旦"
         pos: "副詞"
   -
-    expected: うすうす
-    extensions: {}
-    tokens:
-      -
-        surface_form: "薄々"
-        pos: "副詞"
-        pos_detail_1: "一般"
-        pos_detail_2: "*"
-        pos_detail_3: "*"
-        conjugated_type: "*"
-        conjugated_form: "*"
-        basic_form: "薄々"
-        reading: "ウスウス"
-        pronunciation: "ウスウス"
-  -
     expected: あらかじめ
     extensions: {}
     tokens:
@@ -136,21 +121,6 @@ dict:
         basic_form: "粗方"
         reading: "アラカタ"
         pronunciation: "アラカタ"
-  -
-    expected: あらためて
-    extensions: {}
-    tokens:
-      -
-        surface_form: "改めて"
-        pos: "副詞"
-        pos_detail_1: "一般"
-        pos_detail_2: "*"
-        pos_detail_3: "*"
-        conjugated_type: "*"
-        conjugated_form: "*"
-        basic_form: "改めて"
-        reading: "アラタメテ"
-        pronunciation: "アラタメテ"
   -
     expected: いかに
     extensions: {}
@@ -211,21 +181,6 @@ dict:
         reading: "イチハヤク"
         pronunciation: "イチハヤク"
   -
-    expected: いまだに
-    extensions: {}
-    tokens:
-      -
-        surface_form: "未だに"
-        pos: "副詞"
-        pos_detail_1: "一般"
-        pos_detail_2: "*"
-        pos_detail_3: "*"
-        conjugated_type: "*"
-        conjugated_form: "*"
-        basic_form: "未だに"
-        reading: "イマダニ"
-        pronunciation: "イマダニ"
-  -
     expected: いやしくも
     extensions: {}
     tokens:
@@ -256,36 +211,6 @@ dict:
         reading: "イワバ"
         pronunciation: "イワバ"
   -
-    expected: うすうす
-    extensions: {}
-    tokens:
-      -
-        surface_form: "薄々"
-        pos: "副詞"
-        pos_detail_1: "一般"
-        pos_detail_2: "*"
-        pos_detail_3: "*"
-        conjugated_type: "*"
-        conjugated_form: "*"
-        basic_form: "薄々"
-        reading: "ウスウス"
-        pronunciation: "ウスウス"
-  -
-    expected: おおむね
-    extensions: {}
-    tokens:
-      -
-        surface_form: "概ね"
-        pos: "副詞"
-        pos_detail_1: "一般"
-        pos_detail_2: "*"
-        pos_detail_3: "*"
-        conjugated_type: "*"
-        conjugated_form: "*"
-        basic_form: "概ね"
-        reading: "オオムネ"
-        pronunciation: "オームネ"
-  -
     expected: おしなべて
     extensions: {}
     tokens:
@@ -315,36 +240,6 @@ dict:
         basic_form: "押しなべて"
         reading: "オシナベテ"
         pronunciation: "オシナベテ"
-  -
-    expected: おのずから
-    extensions: {}
-    tokens:
-      -
-        surface_form: "自ずから"
-        pos: "副詞"
-        pos_detail_1: "一般"
-        pos_detail_2: "*"
-        pos_detail_3: "*"
-        conjugated_type: "*"
-        conjugated_form: "*"
-        basic_form: "自ずから"
-        reading: "オノズカラ"
-        pronunciation: "オノズカラ"
-  -
-    expected: おのずと
-    extensions: {}
-    tokens:
-      -
-        surface_form: "自ずと"
-        pos: "副詞"
-        pos_detail_1: "一般"
-        pos_detail_2: "*"
-        pos_detail_3: "*"
-        conjugated_type: "*"
-        conjugated_form: "*"
-        basic_form: "自ずと"
-        reading: "オノズト"
-        pronunciation: "オノズト"
   -
     expected: およそ
     extensions: {}
@@ -466,21 +361,6 @@ dict:
         reading: "コマゴマ"
         pronunciation: "コマゴマ"
   -
-    expected: さらに
-    extensions: {}
-    tokens:
-      -
-        surface_form: "更に"
-        pos: "副詞"
-        pos_detail_1: "助詞類接続"
-        pos_detail_2: "*"
-        pos_detail_3: "*"
-        conjugated_type: "*"
-        conjugated_form: "*"
-        basic_form: "更に"
-        reading: "サラニ"
-        pronunciation: "サラニ"
-  -
     expected: しきりに
     extensions: {}
     tokens:
@@ -511,21 +391,6 @@ dict:
         reading: "シバラク"
         pronunciation: "シバラク"
   -
-    expected: しょせん
-    extensions: {}
-    tokens:
-      -
-        surface_form: "所詮"
-        pos: "副詞"
-        pos_detail_1: "助詞類接続"
-        pos_detail_2: "*"
-        pos_detail_3: "*"
-        conjugated_type: "*"
-        conjugated_form: "*"
-        basic_form: "所詮"
-        reading: "ショセン"
-        pronunciation: "ショセン"
-  -
     expected: すこぶる
     extensions: {}
     tokens:
@@ -546,21 +411,6 @@ dict:
       -
         surface_form: "既に"
         pos: "副詞"
-  -
-    expected: せいいっぱい
-    extensions: {}
-    tokens:
-      -
-        surface_form: "精一杯"
-        pos: "名詞"
-        pos_detail_1: "副詞可能"
-        pos_detail_2: "*"
-        pos_detail_3: "*"
-        conjugated_type: "*"
-        conjugated_form: "*"
-        basic_form: "精一杯"
-        reading: "セイイッパイ"
-        pronunciation: "セイイッパイ"
   -
     expected: せっかく
     extensions: {}
@@ -1182,29 +1032,3 @@ dict:
         basic_form: "余程"
         reading: "ヨホド"
         pronunciation: "ヨホド"
-  -
-    expected: わずかに
-    extensions: {}
-    tokens:
-      -
-        surface_form: "僅か"
-        pos: "名詞"
-        pos_detail_1: "形容動詞語幹"
-        pos_detail_2: "*"
-        pos_detail_3: "*"
-        conjugated_type: "*"
-        conjugated_form: "*"
-        basic_form: "僅か"
-        reading: "ワズカ"
-        pronunciation: "ワズカ"
-      -
-        surface_form: "に"
-        pos: "助詞"
-        pos_detail_1: "副詞化"
-        pos_detail_2: "*"
-        pos_detail_3: "*"
-        conjugated_type: "*"
-        conjugated_form: "*"
-        basic_form: "に"
-        reading: "ニ"
-        pronunciation: "ニ"
