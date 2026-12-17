@@ -1,6 +1,6 @@
 # The dictionary of textlint-rule-ja-hiragana-fukushi 1.3.0 (MIT © Hiroshi Takase), without these entries:
 # - 正しく => まさしく: kuromoji parses the adjective 正しく (正しく動く) as the adverb まさしく, so that entry rewrites correct text.
-# - adverbs to write in kanji: 最も, 薄々, 改めて, 未だに, 概ね, 自ずから, 自ずと, 更に, 所詮, 精一杯, 僅かに.
+# - adverbs to write in kanji: 最も, 一旦, 薄々, 改めて, 未だに, 概ね, 自ずから, 自ずと, 更に, 所詮, 精一杯, 僅かに.
 #
 # MIT License
 #
@@ -85,12 +85,6 @@ dict:
         basic_form: "飽く迄"
         reading: "アクマデ"
         pronunciation: "アクマデ"
-  -
-    expected: いったん
-    tokens:
-      -
-        surface_form: "一旦"
-        pos: "副詞"
   -
     expected: あらかじめ
     extensions: {}
