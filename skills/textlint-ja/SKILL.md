@@ -20,7 +20,7 @@ This skill covers two use cases:
    npx textlint <files>
    ```
 
-   If that config does not enable `ja-hiragana-keishikimeishi`, `ja-hiragana-hojodoushi` and `ja-hiragana-fukushi`, it reports no hiragana problems at all. Tell the user, and also run the command of step 2 with `--config "${CLAUDE_SKILL_DIR}/config/.textlintrc.hiragana.yaml"`. That config holds only the hiragana rules, so it does not override the project's other conventions such as punctuation.
+   If that config does not enable `ja-hiragana-keishikimeishi`, `ja-hiragana-hojodoushi` and `ja-hiragana-fukushi`, it reports no hiragana problems at all. Tell the user, and also run a hiragana-only config that you [generate from the bundled config](#generate-a-subset-of-the-bundled-config). It holds only the hiragana rules, so it does not override the project's other conventions such as punctuation.
 
 2. Otherwise, use the config bundled with this skill, `${CLAUDE_SKILL_DIR}/config/.textlintrc.yaml`. Pass every rule package to `npx`, because a plain `npx textlint` cannot resolve rules that the project does not install:
 
@@ -43,11 +43,22 @@ This skill covers two use cases:
      textlint --config "${CLAUDE_SKILL_DIR}/config/.textlintrc.yaml" <files>
    ```
 
-The bundled `.textlintrc.yaml` rewrites `、` and `。` to `，` and `．`. Before you run it with `--fix`, check the punctuation of the target files. If they use `、` and `。`, run `.textlintrc.hiragana.yaml` instead, so that `--fix` does not rewrite every sentence, and tell the user that the spacing and style rules did not run.
+The bundled `.textlintrc.yaml` rewrites `、` and `。` to `，` and `．`. Before you run it with `--fix`, check the punctuation of the target files. If they use `、` and `。`, run a config without the punctuation dictionary that you [generate from the bundled config](#generate-a-subset-of-the-bundled-config), so that `--fix` does not rewrite every sentence.
 
 `${CLAUDE_SKILL_DIR}` is the directory that contains this `SKILL.md`. If your agent does not expand the variable, resolve `config/` relative to this file instead.
 
 `npx` caches the packages under `~/.npm/_npx`, so only the first run downloads them.
+
+### Generate a subset of the bundled config
+
+When only part of the bundled config applies, generate a config from `${CLAUDE_SKILL_DIR}/config/.textlintrc.yaml`. Do not edit the bundled file.
+
+1. Copy `.textlintrc.yaml` to a temporary directory outside the target project, so that the project does not pick it up.
+2. Remove the parts that do not apply:
+   - Hiragana only: keep `filters`, and keep only `prh`, `ja-hiragana-keishikimeishi`, `ja-hiragana-hojodoushi` and `ja-hiragana-fukushi` in `rules`. Also remove `.textlint.prh-ja-punctuation.yaml` from `rulePaths` of `prh`.
+   - Without punctuation: remove `.textlint.prh-ja-punctuation.yaml` from `rulePaths` of `prh`.
+3. Make the dictionary paths absolute: `rulePaths` of `prh` and `rulePath` of `ja-hiragana-fukushi`. textlint resolves them relative to the config file, and the dictionaries stay in `${CLAUDE_SKILL_DIR}/config/`.
+4. Run the command of step 2 with `--config` set to the generated file.
 
 Do not copy the bundled config into the target project unless the user asks for it.
 
