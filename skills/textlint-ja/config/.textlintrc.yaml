@@ -3,6 +3,11 @@ plugins: {}
 filters:
   # allow <!-- textlint-disable --> / <!-- textlint-enable --> escape hatches.
   comments: true
+  # ja-hiragana-keishikimeishi has no option to exclude 上 => うえ,
+  # so ignore errors on 上 after kana (確認した上で, 1つ上で).
+  allowlist:
+    allow:
+      - /(?<=[ぁ-ゖ])上/
 
 rules:
   ja-no-space-around-parentheses: true
@@ -22,7 +27,8 @@ rules:
       - .textlint.prh-ja-hiragana.yaml
   ja-hiragana-keishikimeishi: true
   ja-hiragana-hojodoushi: true
-  ja-hiragana-fukushi: true
+  ja-hiragana-fukushi:
+    rulePath: .textlint.ja-hiragana-fukushi.yml
 
   preset-ja-technical-writing:
     no-mix-dearu-desumasu:
