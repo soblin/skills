@@ -1,6 +1,6 @@
 ---
 name: natural-japanese
-description: 日本語の文章を記述したり返答を生成する際，または他の言語から日本語に翻訳する際に，語の選び方と表記を整えるために使用する．直訳調の言い回し，AIが多用するslop表現，技術用語の誤訳，形式名詞や補助動詞の過剰な漢字化を防ぐ．段落や論証の構成はja-technical-writingが扱う．
+description: Use this skill before writing any Japanese text that will be saved or posted, not just chat replies: Markdown or plain-text files (README, docs, design notes, CHANGELOG), code comments and docstrings, commit messages, PR titles and descriptions, issue and review comments, and translations into Japanese (for example "PRを日本語にして", "日本語でドキュメントを書いて"). Load it each time such text is written or edited, even if ja-technical-writing or textlint-ja is already loaded; they complement each other and are used together. It fixes word choice and notation: translationese, AI slop phrases, mistranslated technical terms, and formal nouns, auxiliary verbs and adverbs written in kanji where hiragana is standard. Chat replies are out of scope.
 ---
 
 # natural-japanese
@@ -15,7 +15,7 @@ description: 日本語の文章を記述したり返答を生成する際，ま�
 
 ### textlintが検出する表記
 
-Markdownファイルに書いたときは，書き終えてから`textlint-ja`スキルで検査する．次の表記はtextlintが検出して自動で修正する．ただし，プロジェクトのtextlint設定に平仮名のルール（`ja-hiragana-*`）が無ければ検出されない．チャットの返答のようにtextlintを通さない文章でも生成する時点で避ける．
+Markdownファイルに書いたときは，書き終えてから`textlint-ja`スキルで検査する．次の表記はtextlintが検出して自動で修正する．ただし，プロジェクトのtextlint設定に平仮名のルール（`ja-hiragana-*`）が無ければ検出されない．コードのコメントやコミットメッセージ，PRの説明文のようにtextlintを通さない文章でも生成する時点で避ける．
 
 - 形式名詞：事→こと，時→とき，為→ため，所→ところ，物→もの，通り→とおり，度→たび，訳→わけ，毎→ごと．「上」は形式名詞でも漢字で書く（「確認した上で」「1つ上で」）
 - 補助動詞：下さい→ください，頂く→いただく，行く→いく，来る→くる，欲しい→ほしい，貰う→もらう
